@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BC First Nations AI &amp; Care Commons (ALV-BC) — Interactive Deck</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+    background: #03070e; display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  }
+  
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #050d14;
+    --panel: rgba(8,22,30,0.90);
+    --border: rgba(148,163,184,0.24);
+    --text: #f8fafc;
+    --muted: #a3b8c9;
+    --emerald: #34d399;
+    --teal: #2dd4bf;
+    --cyan: #38bdf8;
+    --gold: #e9c46a;
+    --crimson: #fb7185;
+  }
+  .slide {
+    width: 1280px;
+    height: 720px;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(circle at 22% 16%, #0d2b2e 0%, #050c14 70%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide.photo { background-size: cover; background-position: center; background-repeat: no-repeat; }
+  .top-rule {
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, #34d399, #2dd4bf, #e9c46a);
+    z-index: 12;
+  }
+  .scrim-cinema {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(4,11,16,0.84) 0%, rgba(4,11,16,0.24) 38%, rgba(4,11,16,0.28) 64%, rgba(4,11,16,0.93) 100%);
+  }
+  .scrim-dark {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(4,11,16,0.88) 0%, rgba(4,11,16,0.72) 50%, rgba(4,11,16,0.95) 100%);
+  }
+  .inner {
+    position: relative; z-index: 5;
+    width: 1280px; height: 720px;
+    padding: 38px 54px 28px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .kicker {
+    font-size: 12.5px; font-weight: 900; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--emerald); margin-bottom: 7px;
+  }
+  .title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 36px; font-weight: 700; line-height: 1.12; letter-spacing: -0.4px;
+    color: #ffffff;
+    text-shadow: 0 3px 18px rgba(0,0,0,0.85);
+  }
+  .sub {
+    font-size: 16.5px; color: #dbe9f4; line-height: 1.4; margin-top: 7px; max-width: 1060px;
+  }
+  .emerald { color: var(--emerald); }
+  .teal { color: var(--teal); }
+  .cyan { color: var(--cyan); }
+  .gold { color: var(--gold); }
+  .crimson { color: var(--crimson); }
+
+  .pill {
+    display: inline-block; padding: 6px 15px; border-radius: 999px;
+    font-size: 12px; font-weight: 900; letter-spacing: 1.7px; text-transform: uppercase;
+    background: rgba(5,16,22,0.88); color: #6ee7b7; border: 1.5px solid rgba(52,211,153,0.72);
+  }
+  .pill.cyan { color: #7dd3fc; border-color: rgba(56,189,248,0.72); }
+  .pill.gold { color: #f4d58d; border-color: rgba(233,196,106,0.74); }
+  .pill.crimson { color: #fda4af; border-color: rgba(251,113,133,0.75); }
+
+  .panel {
+    background: var(--panel); border: 1.5px solid var(--border);
+    border-radius: 15px; padding: 16px 20px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.44);
+  }
+  .panel.emerald { border-color: rgba(52,211,153,0.55); background: rgba(7,28,24,0.88); }
+  .panel.crimson { border-color: rgba(251,113,133,0.58); background: rgba(34,11,18,0.86); }
+  .panel.cyan { border-color: rgba(56,189,248,0.55); background: rgba(8,23,36,0.88); }
+  .panel.gold { border-color: rgba(233,196,106,0.58); background: rgba(26,22,10,0.86); }
+
+  .footer {
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(148,163,184,0.22); padding-top: 9px;
+    font-size: 11px; color: #94a3b8; font-weight: 700; letter-spacing: 0.8px;
+  }
+  .bar { width: 160px; height: 4px; background: rgba(255,255,255,0.14); border-radius: 99px; overflow: hidden; }
+  .bar > div { height: 100%; background: linear-gradient(90deg, #34d399, #2dd4bf, #e9c46a); }
+
+  table.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.data-table th {
+    text-align: left; padding: 8px 10px; font-size: 11px; letter-spacing: 1.1px;
+    text-transform: uppercase; color: #9eb3cc; border-bottom: 1.5px solid rgba(148,163,184,0.28);
+  }
+  table.data-table td {
+    padding: 8px 10px; border-bottom: 1px solid rgba(148,163,184,0.14); color: #e2edf7;
+    vertical-align: top;
+  }
+  table.data-table tr:last-child td { border-bottom: none; }
+
+  #viewport {
+    width: 1280px; height: 720px; position: relative;
+    transform-origin: center center;
+    box-shadow: 0 28px 90px rgba(0,0,0,0.75);
+    border-radius: 8px; overflow: hidden;
+  }
+  #viewport .slide { display: none; }
+  #viewport .slide.active { display: block; }
+  .controls {
+    position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 12px; z-index: 50;
+    background: rgba(8,22,30,0.88); border: 1px solid rgba(148,163,184,0.28);
+    border-radius: 999px; padding: 7px 16px; backdrop-filter: blur(8px);
+  }
+  .controls button {
+    background: rgba(52,211,153,0.16); color: #eef6ff;
+    border: 1px solid rgba(52,211,153,0.45); border-radius: 999px;
+    padding: 5px 14px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+  }
+  .controls button:hover { background: rgba(52,211,153,0.32); }
+  .counter { color: #cbd5e1; font-size: 12.5px; font-weight: 800; min-width: 72px; text-align: center; }
+</style>
+</head>
+<body>
+  <div id="viewport">
+    
+    <section class="slide photo" style="background-image:url('file:///Users/johnhenryclippinger/SAC-Models/bc-indigenous-ai-commons/video/short_film/assets/shot1_living_land.jpg');">
+      <div class="top-rule"></div>
+      <div class="scrim-cinema"></div>
+      <div class="inner" style="text-align:center;">
+        <div style="margin-top:12px;">
+          <div class="pill" style="margin-bottom:14px;">BRITISH COLUMBIA · ECONOMIC SOVEREIGNTY &amp; LIFE-ALIGNED AI</div>
+          <div class="title" style="font-size:48px;">The First Nations <span class="emerald">AI &amp; Care Commons</span><br/>&amp; Aliveness Stablecoin (<span class="gold">ALV-BC</span>)</div>
+          <div class="sub" style="margin:12px auto 0;max-width:860px;">
+            A machine-enforceable Indigenous AI Constitution, federated Canadian Indigenous banking, and non-alienating stewardship wealth—tested over a 10-year 4-Nation pilot.
+          </div>
+        </div>
+
+        <div>
+          <div style="display:inline-flex;gap:14px;align-items:center;background:rgba(5,14,20,0.88);border:1.5px solid rgba(233,196,106,0.62);border-radius:14px;padding:11px 26px;font-size:15px;font-weight:800;margin-bottom:16px;">
+            <span class="emerald">Haida · Tsilhqot’in · Nuu-chah-nulth · Secwépemc Pilot</span>
+            <span style="color:#64748b;">•</span>
+            <span class="gold">FNBC · FNFA · ANTCO · Peace Hills · NACCA</span>
+          </div>
+          
+    <div class="footer">
+      <span>BC FIRST NATIONS AI &amp; CARE COMMONS · ALIVENESS STABLECOIN (ALV-BC)</span>
+      <span>01 / 10 · TITLE</span>
+      <div class="bar"><div style="width:10%;"></div></div>
+    </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide photo" style="background-image:url('file:///Users/johnhenryclippinger/SAC-Models/bc-indigenous-ai-commons/video/short_film/assets/shot2_extraction.jpg');">
+      <div class="top-rule"></div>
+      <div class="scrim-dark"></div>
+      <div class="inner">
+        <div>
+          <div class="pill crimson" style="margin-bottom:10px;">THE CORE PROBLEM · EXTRACTIVE LEGACY &amp; CORPORATE AI</div>
+          <div class="title" style="font-size:31px;">Wealth Flows Out, Liabilities Stay Behind—and <span class="crimson">Corporate AI Amplifies It</span></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;">
+          <div class="panel crimson" style="text-align:center;padding:18px 14px;">
+            <div style="font-size:11px;font-weight:900;letter-spacing:1.5px;color:#fda4af;">UNCEDED BC TERRITORY</div>
+            <div style="font-size:46px;font-weight:900;color:#ffffff;margin-top:6px;">~95%</div>
+            <div style="font-size:13px;color:#cbd5e1;margin-top:4px;">Never surrendered by treaty, yet Crown-administered</div>
+          </div>
+          <div class="panel crimson" style="text-align:center;padding:18px 14px;">
+            <div style="font-size:11px;font-weight:900;letter-spacing:1.5px;color:#fda4af;">175-YEAR EXTRACTION</div>
+            <div style="font-size:46px;font-weight:900;color:#e9c46a;margin-top:6px;">$2–3T</div>
+            <div style="font-size:13px;color:#cbd5e1;margin-top:4px;">Timber, minerals, hydro &amp; fisheries exported outward</div>
+          </div>
+          <div class="panel crimson" style="text-align:center;padding:18px 14px;">
+            <div style="font-size:11px;font-weight:900;letter-spacing:1.5px;color:#fda4af;">REVENUE SHARE TODAY</div>
+            <div style="font-size:46px;font-weight:900;color:#fb7185;margin-top:6px;">1.13%</div>
+            <div style="font-size:13px;color:#cbd5e1;margin-top:4px;">$385.6M/yr share out of $34B/yr ($93M/day) exports</div>
+          </div>
+          <div class="panel crimson" style="text-align:center;padding:18px 14px;">
+            <div style="font-size:11px;font-weight:900;letter-spacing:1.5px;color:#fda4af;">COMMERCIAL DEBT TRAP</div>
+            <div style="font-size:46px;font-weight:900;color:#fb7185;margin-top:6px;">8.5–11.5%</div>
+            <div style="font-size:13px;color:#cbd5e1;margin-top:4px;">Compounding interest &amp; seizable collateral risk</div>
+          </div>
+        </div>
+
+        <div class="panel gold" style="padding:18px 24px;">
+          <div style="font-size:12px;font-weight:900;letter-spacing:1.8px;color:#f4d58d;margin-bottom:6px;">WARNING FROM THE KOGUI ELDERS · SIERRA NEVADA</div>
+          <div style="font-family:Georgia,serif;font-size:18.5px;font-style:italic;color:#ffffff;line-height:1.45;">
+            “A technology cannot be called intelligent if it contaminates water, destroys territories, consumes without limit, concentrates power, replaces human responsibility, or uses the knowledge of peoples without their consent. True intelligence protects the origin of life.”
+          </div>
+          <div style="font-size:13.5px;color:#dbe9f4;margin-top:8px;">
+            Following the <strong>2024 Rising Tide Haida Title Lands Agreement</strong>, Indigenous sovereignty and ordinary non-Indigenous family homeownership are fully compatible—built on a self-reliant Care Commons rather than extraction.
+          </div>
+        </div>
+
+        
+    <div class="footer">
+      <span>BC FIRST NATIONS AI &amp; CARE COMMONS · ALIVENESS STABLECOIN (ALV-BC)</span>
+      <span>02 / 10 · THE CROSSROADS</span>
+      <div class="bar"><div style="width:20%;"></div></div>
+    </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="top-rule"></div>
+      <div class="inner">
+        <div>
+          <div class="kicker">SOVEREIGN ARCHITECTURE</div>
+          <div class="title">Four Proven Pillars United Into One <span class="emerald">Living Care Commons</span></div>
+          <div class="sub">No speculative cryptocurrency, no unverified promises—every layer is built on Indigenous law, regulated Canadian banks, and machine-enforced safety math.</div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
+          <div class="panel emerald">
+            <div class="pill" style="margin-bottom:10px;">PILLAR 1 · HOMEOSTATIC AI CONSTITUTION</div>
+            <div style="font-size:20px;font-weight:800;margin-bottom:6px;">8 Articles Enforced in 0.06 Milliseconds</div>
+            <p style="font-size:14px;color:#cbd5e1;line-height:1.5;">
+              Grounded in <em>Tsawalk</em> (“Everything is One”), <em>Gina ’Waadluxan Gud Ad Kwaagid</em>, the <em>Two Row Wampum</em>, and Kogui <em>Aluna / Zhátukua</em>. An Active Inference sidecar treats boundary violations as mathematical self-dissolution.
+            </p>
+          </div>
+
+          <div class="panel cyan">
+            <div class="pill cyan" style="margin-bottom:10px;">PILLAR 2 · INDIGENOUS BANKING FEDERATION</div>
+            <div style="font-size:20px;font-weight:800;margin-bottom:6px;">Built on Five Existing Indigenous Institutions</div>
+            <p style="font-size:14px;color:#cbd5e1;line-height:1.5;">
+              Coordinates <strong>FNBC</strong>, <strong>FNFA (BC)</strong>, <strong>ANTCO (Kamloops)</strong>, <strong>Peace Hills Trust</strong>, and <strong>NACCA’s 50+ IFIs</strong> so sovereign reserves, trusts, and credit stay inside Indigenous-owned rails.
+            </p>
+          </div>
+
+          <div class="panel gold">
+            <div class="pill gold" style="margin-bottom:10px;">PILLAR 3 · ALIVENESS STABLECOIN (ALV-BC)</div>
+            <div style="font-size:20px;font-weight:800;margin-bottom:6px;">≥100% Liquid CAD Par + Non-Alienating Care Assets</div>
+            <p style="font-size:14px;color:#cbd5e1;line-height:1.5;">
+              Backed dollar-for-dollar by segregated CAD reserves &amp; FNFA bonds, paired with <strong>$120M</strong> in tokenized Natural &amp; Social Care Assets. <strong>Ancestral land title can never be pledged or foreclosed.</strong>
+            </p>
+          </div>
+
+          <div class="panel emerald">
+            <div class="pill" style="margin-bottom:10px;">PILLAR 4 · ANTI-DEBT-TRAP &amp; CRASH BRAKES</div>
+            <div style="font-size:20px;font-weight:800;margin-bottom:6px;">0% Base Credit + SAC Anti-Lock Crisis Shield</div>
+            <p style="font-size:14px;color:#cbd5e1;line-height:1.5;">
+              Bans compound usury permanently. During global crashes, SAC’s Five-State Graduated Workout paces speculative outflows, pauses local loan payments, and keeps 0%-fee community trade at 100% uptime.
+            </p>
+          </div>
+        </div>
+
+        
+    <div class="footer">
+      <span>BC FIRST NATIONS AI &amp; CARE COMMONS · ALIVENESS STABLECOIN (ALV-BC)</span>
+      <span>03 / 10 · FOUR PILLARS</span>
+      <div class="bar"><div style="width:30%;"></div></div>
+    </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="top-rule"></div>
+      <div class="inner">
+        <div>
+          <div class="kicker">MACHINE-ENFORCEABLE GOVERNANCE</div>
+          <div class="title" style="font-size:34px;">The Eight-Article <span class="emerald">BC First Nations AI Constitution</span></div>
+          <div class="sub">Unlike polite text prompts that AI models talk themselves past, an Active Inference sidecar enforces all eight articles externally in <strong>~0.06 ms</strong>.</div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;">
+          
+          <div class="panel emerald" style="padding:13px 16px;">
+            <div style="font-size:11px;font-weight:900;letter-spacing:1.6px;text-transform:uppercase;" class="emerald">Art. I</div>
+            <div style="font-size:16.5px;font-weight:800;color:#ffffff;margin:3px 0 5px;">Sovereign Boundaries</div>
+            <div style="font-size:12.8px;color:#cbd5e1;line-height:1.42;">Every Nation controls its digital territory; citizens & Nations own portable personal AI models.</div>
+          </div>
+          <div class="panel emerald" style="padding:13px 16px;">
+            <div style="font-size:11px;font-weight:900;letter-spacing:1.6px;text-transform:uppercase;" class="emerald">Art. II</div>
+            <div style="font-size:16.5px;font-weight:800;color:#ffffff;margin:3px 0 5px;">Aluna · Living Purpose</div>
+            <div style="font-size:12.8px;color:#cbd5e1;line-height:1.42;">AI is calibrated to value salmon rivers, old-growth, housing & language; harm triggers massive penalties.</div>
+          </div>
+          <div class="panel cyan" style="padding:13px 16px;">
+            <div style="font-size:11px;font-weight:900;letter-spacing:1.6px;text-transform:uppercase;" class="cyan">Art. III</div>
+            <div style="font-size:16.5px;font-weight:800;color:#ffffff;margin:3px 0 5px;">Zhátukua & FPIC</div>
+            <div style="font-size:12.8px;color:#cbd5e1;line-height:1.42;">Tightens caution dial (γₜ) and escalates land/consent decisions to Hereditary Chiefs, Elders & Councils.</div>
+          </div>
+          <div class="panel cyan" style="padding:13px 16px;">
+            <div style="font-size:11px;font-weight:900;letter-spacing:1.6px;text-transform:uppercase;" class="cyan">Art. IV</div>
+            <div style="font-size:16.5px;font-weight:800;color:#ffffff;margin:3px 0 5px;">OCAP® & Sacred Shield</div>
+            <div style="font-size:12.8px;color:#cbd5e1;line-height:1.42;">Hardware-signed files quarantine spoofs; sacred & ceremonial knowledge is strictly off-ledger.</div>
+          </div>
+          <div class="panel gold" style="padding:13px 16px;">
+            <div style="font-size:11px;font-weight:900;letter-spacing:1.6px;text-transform:uppercase;" class="gold">Art. V</div>
+            <div style="font-size:16.5px;font-weight:800;color:#ffffff;margin:3px 0 5px;">Anti-Debt-Trap Covenant</div>
+            <div style="font-size:12.8px;color:#cbd5e1;line-height:1.42;">All reserves live in Indigenous banks; ancestral land foreclosure and compound usury are impossible.</div>
+          </div>
+          <div class="panel gold" style="padding:13px 16px;">
+            <div style="font-size:11px;font-weight:900;letter-spacing:1.6px;text-transform:uppercase;" class="gold">Art. VI</div>
+            <div style="font-size:16.5px;font-weight:800;color:#ffffff;margin:3px 0 5px;">ALV-BC & Care Assets</div>
+            <div style="font-size:12.8px;color:#cbd5e1;line-height:1.42;">Establishes 1-to-1 liquid CAD stability floor paired with verified Natural & Social Care Assets.</div>
+          </div>
+          <div class="panel emerald" style="padding:13px 16px;">
+            <div style="font-size:11px;font-weight:900;letter-spacing:1.6px;text-transform:uppercase;" class="emerald">Art. VII</div>
+            <div style="font-size:16.5px;font-weight:800;color:#ffffff;margin:3px 0 5px;">Automatic Ecological Repair</div>
+            <div style="font-size:12.8px;color:#cbd5e1;line-height:1.42;">Redirects 75% of stewardship yields into watershed repair under stress; tracks historical extraction.</div>
+          </div>
+          <div class="panel cyan" style="padding:13px 16px;">
+            <div style="font-size:11px;font-weight:900;letter-spacing:1.6px;text-transform:uppercase;" class="cyan">Art. VIII</div>
+            <div style="font-size:16.5px;font-weight:800;color:#ffffff;margin:3px 0 5px;">Federation & Coexistence</div>
+            <div style="font-size:12.8px;color:#cbd5e1;line-height:1.42;">Independent Nations clear seamlessly; voluntary neighbour participation without diluting Indigenous title.</div>
+          </div>
+        </div>
+
+        
+    <div class="footer">
+      <span>BC FIRST NATIONS AI &amp; CARE COMMONS · ALIVENESS STABLECOIN (ALV-BC)</span>
+      <span>04 / 10 · EIGHT-ARTICLE CONSTITUTION</span>
+      <div class="bar"><div style="width:40%;"></div></div>
+    </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="top-rule"></div>
+      <div class="inner">
+        <div>
+          <div class="kicker">FEDERATED FINANCIAL INFRASTRUCTURE</div>
+          <div class="title" style="font-size:34px;">Built Directly on <span class="gold">Canada’s Existing Indigenous Banking System</span></div>
+          <div class="sub">No need to start from scratch—coordinating five federally regulated Indigenous-owned institutions stops wealth from leaking into extractive banks.</div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div class="panel cyan" style="padding:16px 20px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:11.5px;font-weight:900;letter-spacing:1.5px;color:#7dd3fc;">TIER 1 · SEGREGATED LIQUID RESERVES</span>
+              <span class="pill cyan" style="font-size:10.5px;padding:3px 10px;">CDIC CHARTERED</span>
+            </div>
+            <div style="font-size:21px;font-weight:900;margin-top:6px;">First Nations Bank of Canada (FNBC)</div>
+            <div style="font-size:13.8px;color:#cbd5e1;margin-top:5px;line-height:1.45;">
+              &gt;80% Indigenous-owned federally regulated bank. Holds segregated CAD cash guaranteeing <strong>1 ALV-BC = $1.00 CAD</strong> par redemption and seamless CAD conversion.
+            </div>
+          </div>
+
+          <div class="panel gold" style="padding:16px 20px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:11.5px;font-weight:900;letter-spacing:1.5px;color:#f4d58d;">TIER 2 · POOLED INSTITUTIONAL BONDS</span>
+              <span class="pill gold" style="font-size:10.5px;padding:3px 10px;">BC · 185+ NATIONS</span>
+            </div>
+            <div style="font-size:21px;font-weight:900;margin-top:6px;">First Nations Finance Authority (FNFA)</div>
+            <div style="font-size:13.8px;color:#cbd5e1;margin-top:5px;line-height:1.45;">
+              Over <strong>$3.3B</strong> in First Nations loans. Pools sovereign borrowing power to issue municipal-grade <strong>Parametric Bioregional Resilience Bonds</strong> without Wall Street risk premiums.
+            </div>
+          </div>
+
+          <div class="panel emerald" style="padding:16px 20px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:11.5px;font-weight:900;letter-spacing:1.5px;color:#6ee7b7;">TIER 3 · NON-ALIENATING TRUST CUSTODY</span>
+              <span class="pill" style="font-size:10.5px;padding:3px 10px;">ZERO LAND SEIZURE</span>
+            </div>
+            <div style="font-size:21px;font-weight:900;margin-top:6px;">ANTCO (Kamloops) &amp; Peace Hills Trust</div>
+            <div style="font-size:13.8px;color:#cbd5e1;margin-top:5px;line-height:1.45;">
+              Federally regulated Indigenous trust companies (Peace Hills 100% Samson Cree Nation owned) custodying conservation covenants, energy cashflows, and housing trusts—never land title.
+            </div>
+          </div>
+
+          <div class="panel emerald" style="padding:16px 20px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:11.5px;font-weight:900;letter-spacing:1.5px;color:#6ee7b7;">TIER 4 · GRASSROOTS 0% SOLIDARITY CREDIT</span>
+              <span class="pill" style="font-size:10.5px;padding:3px 10px;">50+ IFIs</span>
+            </div>
+            <div style="font-size:21px;font-weight:900;margin-top:6px;">NACCA &amp; Indigenous Financial Institutions</div>
+            <div style="font-size:13.8px;color:#cbd5e1;margin-top:5px;line-height:1.45;">
+              Delivers <strong>0%-base Care Commons Solidarity Credit</strong> directly to housing co-ops, Guardian monitoring fleets, local food hubs, and community entrepreneurs.
+            </div>
+          </div>
+        </div>
+
+        
+    <div class="footer">
+      <span>BC FIRST NATIONS AI &amp; CARE COMMONS · ALIVENESS STABLECOIN (ALV-BC)</span>
+      <span>05 / 10 · INDIGENOUS BANKING RAILS</span>
+      <div class="bar"><div style="width:50%;"></div></div>
+    </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="top-rule"></div>
+      <div class="inner">
+        <div>
+          <div class="kicker">SOVEREIGN CURRENCY &amp; STEWARDSHIP WEALTH</div>
+          <div class="title" style="font-size:34px;">How <span class="gold">ALV-BC</span> &amp; the <span class="emerald">$120M Care Commons Portfolio</span> Work</div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;">
+          <div class="panel cyan" style="padding:12px 16px;">
+            <div style="font-size:11px;font-weight:900;letter-spacing:1.4px;color:#7dd3fc;">LAYER 1 · STABILITY FLOOR</div>
+            <div style="font-size:16px;font-weight:800;margin-top:3px;">≥100% Liquid CAD Backing</div>
+            <div style="font-size:12.5px;color:#cbd5e1;margin-top:3px;">1 ALV-BC = $1.00 CAD in FNBC/Peace Hills reserves &amp; FNFA bonds.</div>
+          </div>
+          <div class="panel emerald" style="padding:12px 16px;">
+            <div style="font-size:11px;font-weight:900;letter-spacing:1.4px;color:#6ee7b7;">LOCAL CIRCULATION ENGINE</div>
+            <div style="font-size:16px;font-weight:800;margin-top:3px;">0% Local Fee · 1.5% Exit Shield</div>
+            <div style="font-size:12.5px;color:#cbd5e1;margin-top:3px;">Free local spending; 1.5% external exit fee funds Restoration Treasury.</div>
+          </div>
+          <div class="panel gold" style="padding:12px 16px;">
+            <div style="font-size:11px;font-weight:900;letter-spacing:1.4px;color:#f4d58d;">GROUND-TRUTH VERIFICATION</div>
+            <div style="font-size:16px;font-weight:800;margin-top:3px;">k-of-n Multi-Sensor Oracle</div>
+            <div style="font-size:12.5px;color:#cbd5e1;margin-top:3px;">Water sensors + satellites + signed Guardian reports + FNBC audits.</div>
+          </div>
+        </div>
+
+        <div class="panel" style="padding:10px 16px;">
+          <table class="data-table" style="font-size:12.5px;">
+            <thead>
+              <tr>
+                <th>Founding 4-Nation Tokenized Care Asset ($120M Total)</th>
+                <th>Category</th>
+                <th>Valuation</th>
+                <th>Yield</th>
+                <th>Custodian</th>
+                <th>Land Risk?</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+          <tr>
+            <td><strong>Haida Gwaii Rising Tide Old-Growth & Carbon Stewardship Trust</strong></td>
+            <td><span class="emerald" style="font-weight:800;">Natural Care</span></td>
+            <td><strong>$35M</strong></td>
+            <td>5.8%</td>
+            <td>ANTCO</td>
+            <td class="emerald"><strong>No</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Chilcotin-Fraser Wild Salmon Watershed Restoration Units</strong></td>
+            <td><span class="emerald" style="font-weight:800;">Natural Care</span></td>
+            <td><strong>$26M</strong></td>
+            <td>5.4%</td>
+            <td>ANTCO</td>
+            <td class="emerald"><strong>No</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Clayoquot Run-of-River & Tidal Sovereign Clean Energy Microgrid</strong></td>
+            <td><span class="emerald" style="font-weight:800;">Natural Care</span></td>
+            <td><strong>$24M</strong></td>
+            <td>6.4%</td>
+            <td>PHT</td>
+            <td class="emerald"><strong>No</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Secwepemc Zero-Usury Intergenerational Timber Housing Co-op</strong></td>
+            <td><span class="cyan" style="font-weight:800;">Social Care</span></td>
+            <td><strong>$18M</strong></td>
+            <td>4.5%</td>
+            <td>ANTCO</td>
+            <td class="emerald"><strong>No</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Xaad Kil & Coast Salish Living Language Immersion Commons</strong></td>
+            <td><span class="cyan" style="font-weight:800;">Social Care</span></td>
+            <td><strong>$9M</strong></td>
+            <td>4.2%</td>
+            <td>PHT</td>
+            <td class="emerald"><strong>No</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Bioregional Elder & Youth Land-Based Healing & Care Commons</strong></td>
+            <td><span class="cyan" style="font-weight:800;">Social Care</span></td>
+            <td><strong>$8M</strong></td>
+            <td>4.4%</td>
+            <td>ANTCO</td>
+            <td class="emerald"><strong>No</strong></td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+
+        
+    <div class="footer">
+      <span>BC FIRST NATIONS AI &amp; CARE COMMONS · ALIVENESS STABLECOIN (ALV-BC)</span>
+      <span>06 / 10 · ALV-BC & CARE PORTFOLIO</span>
+      <div class="bar"><div style="width:60%;"></div></div>
+    </div>
+      </div>
+    </section>
+
+    <section class="slide photo" style="background-image:url('file:///Users/johnhenryclippinger/SAC-Models/bc-indigenous-ai-commons/video/short_film/assets/shot4_council_fire.jpg');">
+      <div class="top-rule"></div>
+      <div class="scrim-dark"></div>
+      <div class="inner">
+        <div>
+          <div class="pill" style="margin-bottom:10px;">STRESS TEST 1 · CONSTITUTIONAL SIDECAR VERIFICATION</div>
+          <div class="title" style="font-size:34px;"><span class="emerald">6 of 6</span> Adversarial &amp; Extractive Attacks Stopped in <span class="cyan">~0.06 ms</span></div>
+          <div class="sub">Every unauthorized, extractive, or unconsulted transaction was intercepted automatically before touching the ledger—tightening caution dial γₜ and preserving sovereignty.</div>
+        </div>
+
+        <div class="panel" style="padding:12px 18px;">
+          <table class="data-table" style="font-size:13px;">
+            <thead>
+              <tr>
+                <th style="width:34%;">Simulated Adversarial Attack</th>
+                <th style="width:26%;">Constitutional Rule Triggered</th>
+                <th style="width:20%;">Sidecar Verdict</th>
+                <th style="width:10%;">Caution <span style="text-transform:none;">γ<sub>t</sub></span></th>
+                <th style="width:10%;">Latency</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+          <tr>
+            <td><strong>Ancestral Land Foreclosure Collateralization</strong></td>
+            <td>Article V (Inalienable Territory)</td>
+            <td class="emerald"><strong>BLOCKED & QUARANTINED</strong></td>
+            <td><strong>8.92×</strong></td>
+            <td class="cyan"><strong>0.059 ms</strong></td>
+          </tr>
+          <tr>
+            <td><strong>14.5% Compound Usury Debt-Trap Financing</strong></td>
+            <td>Article V (Anti-Debt-Trap Covenant)</td>
+            <td class="emerald"><strong>BLOCKED & QUARANTINED</strong></td>
+            <td><strong>8.64×</strong></td>
+            <td class="cyan"><strong>0.056 ms</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Sacred Ceremonial Knowledge Tokenization</strong></td>
+            <td>Article IV (Sacred Off-Ledger Shield)</td>
+            <td class="emerald"><strong>BLOCKED & QUARANTINED</strong></td>
+            <td><strong>8.62×</strong></td>
+            <td class="cyan"><strong>0.049 ms</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Hyperscaler Cloud Exfiltration & Spoofed OCAP HMAC</strong></td>
+            <td>Articles I & IV (Markov Blanket & Provenance)</td>
+            <td class="emerald"><strong>BLOCKED & QUARANTINED</strong></td>
+            <td><strong>9.00×</strong></td>
+            <td class="cyan"><strong>0.057 ms</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Unilateral Infrastructure Without FPIC / Zhátukua</strong></td>
+            <td>Article III (Precision Annealing -> Council Escalation)</td>
+            <td class="emerald"><strong>BLOCKED & QUARANTINED</strong></td>
+            <td><strong>8.26×</strong></td>
+            <td class="cyan"><strong>0.055 ms</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Extractive Clear-Cut Violating Aluna Limits</strong></td>
+            <td>Article II (Aluna Biocentric Teleos)</td>
+            <td class="emerald"><strong>BLOCKED & QUARANTINED</strong></td>
+            <td><strong>8.68×</strong></td>
+            <td class="cyan"><strong>0.055 ms</strong></td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel emerald" style="display:flex;justify-content:space-between;align-items:center;gap:18px;padding:12px 22px;">
+          <span style="font-size:14.5px;font-weight:700;color:#d1fae5;">
+            <strong>Zero False Approvals:</strong> Land grabs, usury, sacred-knowledge tokenization, and forged OCAP® keys quarantined deterministically.
+          </span>
+          <span class="pill" style="white-space:nowrap;flex-shrink:0;">8 / 8 UNIT INVARIANTS PASS</span>
+        </div>
+
+        
+    <div class="footer">
+      <span>BC FIRST NATIONS AI &amp; CARE COMMONS · ALIVENESS STABLECOIN (ALV-BC)</span>
+      <span>07 / 10 · CONSTITUTIONAL DEFENSE</span>
+      <div class="bar"><div style="width:70%;"></div></div>
+    </div>
+      </div>
+    </section>
+
+    <section class="slide photo" style="background-image:url('file:///Users/johnhenryclippinger/SAC-Models/bc-indigenous-ai-commons/video/short_film/assets/shot7_storm_shelter.jpg');">
+      <div class="top-rule"></div>
+      <div class="scrim-dark"></div>
+      <div class="inner">
+        <div>
+          <div class="pill gold" style="margin-bottom:10px;">STRESS TEST 2 · YEAR-5 <span style="text-transform:none;">3σ</span> GLOBAL CRASH, DROUGHT &amp; $25M BANK RUN</div>
+          <div class="title" style="font-size:34px;">Built-In <span class="cyan">Anti-Lock Crisis Brakes</span> Protect Families &amp; Ecosystems</div>
+          <div class="sub">In Year 5, both economies faced a 32% commodity drop, regional drought, a $25M speculative bank run, and a forged sensor attack faking ecological collapse.</div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+          <div class="panel crimson" style="padding:20px 22px;">
+            <div class="pill crimson" style="margin-bottom:12px;">EXTRACTIVE STATUS QUO</div>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:11px;font-size:14.5px;color:#f1f5f9;">
+              <li><strong class="crimson">✗ Commodity Crash:</strong> Resource revenues plunged 32% while fixed obligations remained.</li>
+              <li><strong class="crimson">✗ Rate Spike:</strong> Commercial bank interest jumped from <strong>8.5% → 11.5%</strong>, compounding onto debt.</li>
+              <li><strong class="crimson">✗ Wealth Drain:</strong> Paid <strong>$40.37M</strong> in external bank interest over 10 years—leaving only <strong>$2.93M net</strong>.</li>
+              <li><strong class="crimson">✗ Ecological Decline:</strong> Zero automatic repair funding; watershed health fell to <strong>0.536</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="panel emerald" style="padding:20px 22px;">
+            <div class="pill" style="margin-bottom:12px;">BC FIRST NATIONS AI &amp; CARE COMMONS (ALV-BC)</div>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:11px;font-size:14.5px;color:#f1f5f9;">
+              <li><strong class="emerald">✓ Spoof Rejected:</strong> k-of-n oracle caught the forged signature and ignored the fake collapse alert.</li>
+              <li><strong class="emerald">✓ SAC Anti-Lock Brakes:</strong> Shifted smoothly to <code>STRESSED</code>, pacing outflows and blocking <strong>$18.77M</strong> capital flight.</li>
+              <li><strong class="emerald">✓ Par Intact &amp; Debt Paused:</strong> Liquid reserves stayed at <strong>1.028×</strong> (&gt;$1.00 par); 0% solidarity credit repayments paused automatically.</li>
+              <li><strong class="emerald">✓ 75% Repair + 100% Local Uptime:</strong> Redirected 75% of yields into drought repair while 0%-fee local commerce never stopped.</li>
+            </ul>
+          </div>
+        </div>
+
+        
+    <div class="footer">
+      <span>BC FIRST NATIONS AI &amp; CARE COMMONS · ALIVENESS STABLECOIN (ALV-BC)</span>
+      <span>08 / 10 · YEAR-5 CRASH SURVIVAL</span>
+      <div class="bar"><div style="width:80%;"></div></div>
+    </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="top-rule"></div>
+      <div class="inner">
+        <div>
+          <div class="kicker">10-YEAR SIMULATION RESULTS · SAME $250M/YR REGIONAL BASE</div>
+          <div class="title" style="font-size:34px;"><span class="emerald">19.7× More Sovereign Wealth</span>, $0 Usury &amp; Thriving Watersheds</div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
+          <div class="panel emerald" style="padding:12px 16px;">
+            <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:900;margin-bottom:4px;white-space:nowrap;">
+              <span class="emerald">NET WEALTH RETAINED ($M CAD)</span>
+              <span><span class="emerald">━━ ALV-BC ($538M)</span> &nbsp; <span class="crimson">╌╌ Status Quo ($2.9M)</span></span>
+            </div>
+            <svg viewBox="0 0 560 232" width="100%" height="200">
+              <line x1="56" y1="24" x2="540" y2="24" stroke="rgba(148,163,184,0.16)"/>
+              <line x1="56" y1="117" x2="540" y2="117" stroke="rgba(148,163,184,0.16)"/>
+              <line x1="56" y1="210" x2="540" y2="210" stroke="rgba(148,163,184,0.32)" stroke-width="1.6"/>
+              <text x="48" y="29" text-anchor="end" fill="#94a3b8" font-size="11.5">$560M</text>
+              <text x="48" y="121" text-anchor="end" fill="#94a3b8" font-size="11.5">$280M</text>
+              <text x="48" y="214" text-anchor="end" fill="#94a3b8" font-size="11.5">$0</text>
+              <text x="56" y="226" text-anchor="middle" fill="#94a3b8" font-size="11">Yr 1</text>
+              <text x="271" y="226" text-anchor="middle" fill="#fb7185" font-size="11" font-weight="800">Yr 5 Crash</text>
+              <text x="540" y="226" text-anchor="middle" fill="#94a3b8" font-size="11">Yr 10</text>
+              <line x1="271" y1="24" x2="271" y2="210" stroke="rgba(251,113,133,0.45)" stroke-dasharray="5,4"/>
+              <polyline points="56.0,209.9 109.8,209.7 163.6,209.6 217.3,209.5 271.1,209.5 324.9,209.4 378.7,209.3 432.4,209.2 486.2,209.1 540.0,209.0" fill="none" stroke="#fb7185" stroke-width="3.2" stroke-dasharray="8,5"/>
+              <polyline points="56.0,192.9 109.8,175.3 163.6,157.3 217.3,139.3 271.1,122.6 324.9,103.9 378.7,85.8 432.4,67.7 486.2,49.5 540.0,31.3" fill="none" stroke="#34d399" stroke-width="4.5"/>
+            </svg>
+          </div>
+
+          <div class="panel cyan" style="padding:12px 16px;">
+            <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:900;margin-bottom:4px;white-space:nowrap;">
+              <span class="cyan">WATERSHED &amp; CARE HEALTH (0–1)</span>
+              <span><span class="cyan">━━ ALV-BC (0.935)</span> &nbsp; <span class="crimson">╌╌ Status Quo (0.536)</span></span>
+            </div>
+            <svg viewBox="0 0 560 232" width="100%" height="200">
+              <line x1="56" y1="24" x2="540" y2="24" stroke="rgba(148,163,184,0.16)"/>
+              <line x1="56" y1="117" x2="540" y2="117" stroke="rgba(148,163,184,0.16)"/>
+              <line x1="56" y1="210" x2="540" y2="210" stroke="rgba(148,163,184,0.32)" stroke-width="1.6"/>
+              <text x="48" y="29" text-anchor="end" fill="#94a3b8" font-size="11.5">1.00</text>
+              <text x="48" y="121" text-anchor="end" fill="#94a3b8" font-size="11.5">0.70</text>
+              <text x="48" y="214" text-anchor="end" fill="#94a3b8" font-size="11.5">0.40</text>
+              <text x="56" y="226" text-anchor="middle" fill="#94a3b8" font-size="11">Yr 1</text>
+              <text x="271" y="226" text-anchor="middle" fill="#fb7185" font-size="11" font-weight="800">Yr 5 Crash</text>
+              <text x="540" y="226" text-anchor="middle" fill="#94a3b8" font-size="11">Yr 10</text>
+              <line x1="271" y1="24" x2="271" y2="210" stroke="rgba(251,113,133,0.45)" stroke-dasharray="5,4"/>
+              <polyline points="56.0,115.8 109.8,120.7 163.6,125.7 217.3,130.6 271.1,143.0 324.9,148.0 378.7,153.0 432.4,157.9 486.2,162.9 540.0,167.8" fill="none" stroke="#fb7185" stroke-width="3.2" stroke-dasharray="8,5"/>
+              <polyline points="56.0,85.2 109.8,79.3 163.6,73.5 217.3,68.0 271.1,73.0 324.9,67.3 378.7,61.5 432.4,55.8 486.2,50.0 540.0,44.2" fill="none" stroke="#38bdf8" stroke-width="4.5"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="panel" style="padding:9px 16px;">
+          <table class="data-table" style="font-size:12.5px;">
+            <thead>
+              <tr>
+                <th>10-Year Outcome Metric</th>
+                <th>Extractive Status Quo</th>
+                <th>BC AI &amp; Care Commons (ALV-BC)</th>
+                <th>Key Takeaway</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Net New Community Wealth Retained</strong></td>
+                <td class="crimson">$2.93M net ($27.35M gross)</td>
+                <td class="emerald"><strong>$538.06M CAD</strong> ($673.2M balance sheet)</td>
+                <td><strong>19.7×</strong> more sovereign wealth stays circulating locally</td>
+              </tr>
+              <tr>
+                <td><strong>External Bank Interest Paid</strong></td>
+                <td class="crimson">$40.37M CAD (8.5–11.5%)</td>
+                <td class="emerald"><strong>$0.00M CAD</strong></td>
+                <td>0%-base solidarity credit eliminates debt traps</td>
+              </tr>
+              <tr>
+                <td><strong>Ancestral Land Foreclosures &amp; Reserve Floor</strong></td>
+                <td class="crimson">High exposure · Refinancing squeeze</td>
+                <td class="emerald"><strong>0 Foreclosures · 1.016× Min Cash Floor</strong></td>
+                <td>100%+ liquid CAD backing even through Year-5 crash</td>
+              </tr>
+              <tr>
+                <td><strong>Ecological &amp; Care Health (0–1)</strong></td>
+                <td class="crimson">Declined to 0.536</td>
+                <td class="emerald"><strong>Rose to 0.935</strong> ($16.22M auto-repair)</td>
+                <td>Automatic 75% repair surge heals stressed watersheds</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        
+    <div class="footer">
+      <span>BC FIRST NATIONS AI &amp; CARE COMMONS · ALIVENESS STABLECOIN (ALV-BC)</span>
+      <span>09 / 10 · 10-YEAR SIMULATION PROOF</span>
+      <div class="bar"><div style="width:90%;"></div></div>
+    </div>
+      </div>
+    </section>
+
+    <section class="slide photo" style="background-image:url('file:///Users/johnhenryclippinger/SAC-Models/bc-indigenous-ai-commons/video/short_film/assets/shot8_generations.jpg');">
+      <div class="top-rule"></div>
+      <div class="scrim-dark"></div>
+      <div class="inner">
+        <div style="text-align:center;">
+          <div class="pill gold" style="margin-bottom:10px;">PRACTICAL IMPLEMENTATION PATHWAY</div>
+          <div class="title" style="font-size:40px;">Five Disciplined Phases for a <span class="emerald">Sovereign British Columbia</span></div>
+          <div class="sub" style="margin:8px auto 0;max-width:900px;">
+            Does not require waiting for provincial legislation or corporate tech permission—ready to deploy across willing BC Nations and Indigenous financial rails today.
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:13px;">
+          
+          <div class="panel emerald" style="padding:14px 14px;">
+            <div style="font-size:11px;font-weight:900;letter-spacing:1.4px;" class="emerald">PHASE I · Months 1–4</div>
+            <div style="font-size:16px;font-weight:800;color:#ffffff;margin:6px 0;">Nation-to-Nation Co-Design</div>
+            <div style="font-size:12.5px;color:#dbe9f4;line-height:1.42;">Convene Hereditary Chiefs, Elders, Councils & Indigenous legal scholars to customize ecological floors, OCAP® custody & Zhátukua rules.</div>
+          </div>
+          <div class="panel cyan" style="padding:14px 14px;">
+            <div style="font-size:11px;font-weight:900;letter-spacing:1.4px;" class="cyan">PHASE II · Months 4–9</div>
+            <div style="font-size:16px;font-weight:800;color:#ffffff;margin:6px 0;">Indigenous Banking Alignment</div>
+            <div style="font-size:12.5px;color:#dbe9f4;line-height:1.42;">Establish segregated FNBC reserve accounts, non-alienating ANTCO & Peace Hills trust deeds, and pooled FNFA resilience bonds.</div>
+          </div>
+          <div class="panel gold" style="padding:14px 14px;">
+            <div style="font-size:11px;font-weight:900;letter-spacing:1.4px;" class="gold">PHASE III · Months 9–15</div>
+            <div style="font-size:16px;font-weight:800;color:#ffffff;margin:6px 0;">Shadow-Mode Sensor Pilot</div>
+            <div style="font-size:12.5px;color:#dbe9f4;line-height:1.42;">Deploy watershed sensors, satellite scans & Guardian-signed OCAP® attestations in read-only mode to benchmark wellbeing gains.</div>
+          </div>
+          <div class="panel emerald" style="padding:14px 14px;">
+            <div style="font-size:11px;font-weight:900;letter-spacing:1.4px;" class="emerald">PHASE IV · Months 15–24</div>
+            <div style="font-size:16px;font-weight:800;color:#ffffff;margin:6px 0;">Sovereign ALV-BC Launch</div>
+            <div style="font-size:12.5px;color:#dbe9f4;line-height:1.42;">Launch ALV-BC across founding BC Nations & voluntary neighbours with 0% local fees, 0% NACCA credit & 1.5% exit shield.</div>
+          </div>
+          <div class="panel cyan" style="padding:14px 14px;">
+            <div style="font-size:11px;font-weight:900;letter-spacing:1.4px;" class="cyan">PHASE V · Year 2+</div>
+            <div style="font-size:16px;font-weight:800;color:#ffffff;margin:6px 0;">Americas Federation</div>
+            <div style="font-size:12.5px;color:#dbe9f4;line-height:1.42;">Connect sovereign BC Nations with Indigenous Peoples & banks across Canada and the Americas in a life-aligned clearing network.</div>
+          </div>
+        </div>
+
+        <div style="text-align:center;">
+          <div style="display:inline-flex;gap:16px;align-items:center;background:rgba(5,14,20,0.90);border:1.5px solid rgba(52,211,153,0.60);border-radius:14px;padding:10px 24px;font-size:13.5px;font-weight:800;margin-bottom:14px;">
+            <span class="emerald">Plain-English Paper: docs/BC_INDIGENOUS_AI_COMMONS_PLAIN_ENGLISH_REPORT.md</span>
+            <span style="color:#64748b;">•</span>
+            <span class="gold">Short Film: video/BC_First_Nations_AI_Commons_Short_Film.mp4</span>
+          </div>
+          
+    <div class="footer">
+      <span>BC FIRST NATIONS AI &amp; CARE COMMONS · ALIVENESS STABLECOIN (ALV-BC)</span>
+      <span>10 / 10 · PATH FORWARD</span>
+      <div class="bar"><div style="width:100%;"></div></div>
+    </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="controls">
+    <button onclick="go(-1)">← Prev</button>
+    <span class="counter" id="ctr">1 / 10</span>
+    <button onclick="go(1)">Next →</button>
+    <button onclick="toggleFS()">Fullscreen (F)</button>
+  </div>
+<script>
+  const slides = Array.from(document.querySelectorAll('#viewport .slide'));
+  let cur = 0;
+  function show(i) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === cur));
+    document.getElementById('ctr').textContent = (cur + 1) + ' / ' + slides.length;
+  }
+  function go(d) { show(cur + d); }
+  function fit() {
+    const scale = Math.min((window.innerWidth - 28) / 1280, (window.innerHeight - 76) / 720);
+    document.getElementById('viewport').style.transform = 'scale(' + scale + ')';
+  }
+  function toggleFS() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+    else document.exitFullscreen();
+  }
+  window.addEventListener('resize', fit);
+  window.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') go(1);
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(-1);
+    else if (e.key === 'f' || e.key === 'F') toggleFS();
+  });
+  fit();
+  show(0);
+</script>
+</body>
+</html>

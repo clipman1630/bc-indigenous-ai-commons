@@ -1,0 +1,57 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "crossfade_sec": 0.5,
+  "output_path": "/Users/johnhenryclippinger/SAC-Models/bc-indigenous-ai-commons/video/BC_First_Nations_AI_Commons_Explainer.mp4",
+  "scenes": [
+    {
+      "id": "01_crossroads",
+      "image_path": "/Users/johnhenryclippinger/SAC-Models/bc-indigenous-ai-commons/video/slides/01_crossroads.png",
+      "audio_path": "/Users/johnhenryclippinger/SAC-Models/bc-indigenous-ai-commons/video/audio/01_crossroads.m4a",
+      "duration_sec": 24.96
+    },
+    {
+      "id": "02_aluna_coexistence",
+      "image_path": "/Users/johnhenryclippinger/SAC-Models/bc-indigenous-ai-commons/video/slides/02_aluna_coexistence.png",
+      "audio_path": "/Users/johnhenryclippinger/SAC-Models/bc-indigenous-ai-commons/video/audio/02_aluna_coexistence.m4a",
+      "duration_sec": 23.4
+    },
+    {
+      "id": "03_constitution",
+      "image_path": "/Users/johnhenryclippinger/SAC-Models/bc-indigenous-ai-commons/video/slides/03_constitution.png",
+      "audio_path": "/Users/johnhenryclippinger/SAC-Models/bc-indigenous-ai-commons/video/audio/03_constitution.m4a",
+      "duration_sec": 27.79
+    },
+    {
+      "id": "04_indigenous_banking",
+      "image_path": "/Users/johnhenryclippinger/SAC-Models/bc-indigenous-ai-commons/video/slides/04_indigenous_banking.png",
+      "audio_path": "/Users/johnhenryclippinger/SAC-Models/bc-indigenous-ai-commons/video/audio/04_indigenous_banking.m4a",
+      "duration_sec": 24.86
+    },
+    {
+      "id": "05_aliveness_stablecoin",
+      "image_path": "/Users/johnhenryclippinger/SAC-Models/bc-indigenous-ai-commons/video/slides/05_aliveness_stablecoin.png",
+      "audio_path": "/Users/johnhenryclippinger/SAC-Models/bc-indigenous-ai-commons/video/audio/05_aliveness_stablecoin.m4a",
+      "duration_sec": 29.99
+    },
+    {
+      "id": "06_stress_test",
+      "image_path": "/Users/johnhenryclippinger/SAC-Models/bc-indigenous-ai-commons/video/slides/06_stress_test.png",
+      "audio_path": "/Users/johnhenryclippinger/SAC-Models/bc-indigenous-ai-commons/video/audio/06_stress_test.m4a",
+      "duration_sec": 32.15
+    },
+    {
+      "id": "07_ten_year_results",
+      "image_path": "/Users/johnhenryclippinger/SAC-Models/bc-indigenous-ai-commons/video/slides/07_ten_year_results.png",
+      "audio_path": "/Users/johnhenryclippinger/SAC-Models/bc-indigenous-ai-commons/video/audio/07_ten_year_results.m4a",
+      "duration_sec": 25.41
+    },
+    {
+      "id": "08_roadmap_closing",
+      "image_path": "/Users/johnhenryclippinger/SAC-Models/bc-indigenous-ai-commons/video/slides/08_roadmap_closing.png",
+      "audio_path": "/Users/johnhenryclippinger/SAC-Models/bc-indigenous-ai-commons/video/audio/08_roadmap_closing.m4a",
+      "duration_sec": 22.3
+    }
+  ]
+}

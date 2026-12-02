@@ -1,0 +1,69 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "crossfade_sec": 1.15,
+  "letterbox_px": 54,
+  "score_path": "/Users/johnhenryclippinger/SAC-Models/bc-indigenous-ai-commons/video/short_film/audio/ambient_score.m4a",
+  "output_path": "/Users/johnhenryclippinger/SAC-Models/bc-indigenous-ai-commons/video/BC_First_Nations_AI_Commons_Short_Film.mp4",
+  "shots": [
+    {
+      "id": "01_living_land",
+      "image_path": "/Users/johnhenryclippinger/SAC-Models/bc-indigenous-ai-commons/video/short_film/assets/shot1_living_land.jpg",
+      "duration_sec": 9.0,
+      "motion": "push_in",
+      "chapter": "I · THE LIVING LAND",
+      "caption": "For ten thousand years, these rivers and ancient cedars\nsustained sovereign Nations across British Columbia."
+    },
+    {
+      "id": "02_extraction_wound",
+      "image_path": "/Users/johnhenryclippinger/SAC-Models/bc-indigenous-ai-commons/video/short_film/assets/shot2_extraction.jpg",
+      "duration_sec": 9.0,
+      "motion": "pan_right",
+      "chapter": "II · THE EXTRACTION WOUND",
+      "caption": "For 175 years, trillions in wealth flowed outward—\nreturning a penny on the dollar, and leaving debt behind."
+    },
+    {
+      "id": "03_aluna_water",
+      "image_path": "/Users/johnhenryclippinger/SAC-Models/bc-indigenous-ai-commons/video/short_film/assets/shot3_aluna_water.jpg",
+      "duration_sec": 9.5,
+      "motion": "pull_out",
+      "chapter": "III · ALUNA — LIVING THOUGHT",
+      "caption": "Before a thing exists in code or currency, it exists in living thought.\nTrue intelligence protects the origin of life."
+    },
+    {
+      "id": "04_council_constitution",
+      "image_path": "/Users/johnhenryclippinger/SAC-Models/bc-indigenous-ai-commons/video/short_film/assets/shot4_council_fire.jpg",
+      "duration_sec": 10.0,
+      "motion": "push_in",
+      "chapter": "IV · THE FIRST NATIONS AI CONSTITUTION",
+      "caption": "Machines halt for Elders and Councils. Sacred knowledge stays off-ledger.\nAncestral land can never be seized."
+    },
+    {
+      "id": "05_care_commons_aliveness",
+      "image_path": "/Users/johnhenryclippinger/SAC-Models/bc-indigenous-ai-commons/video/short_film/assets/shot6_care_commons.jpg",
+      "duration_sec": 10.5,
+      "motion": "pan_left",
+      "chapter": "V · INDIGENOUS BANKING & ALIVENESS (ALV-BC)",
+      "caption": "Backed dollar-for-dollar by Canada’s Indigenous banks—funding zero-interest\nhousing, clean energy, wild salmon rivers, and living languages."
+    },
+    {
+      "id": "06_storm_sanctuary",
+      "image_path": "/Users/johnhenryclippinger/SAC-Models/bc-indigenous-ai-commons/video/short_film/assets/shot7_storm_shelter.jpg",
+      "duration_sec": 9.5,
+      "motion": "tilt_up",
+      "chapter": "VI · CALM THROUGH THE STORM",
+      "caption": "When global markets crash, built-in safeguards pause family loan payments,\nheal stressed watersheds, and keep local life steady."
+    },
+    {
+      "id": "07_generations_unborn",
+      "image_path": "/Users/johnhenryclippinger/SAC-Models/bc-indigenous-ai-commons/video/short_film/assets/shot8_generations.jpg",
+      "duration_sec": 11.0,
+      "motion": "push_in",
+      "chapter": "VII · A SOVEREIGN FUTURE",
+      "caption": "Nineteen times more wealth retained. Zero land lost.\nLiving ecosystems restored.",
+      "end_title": "Aliveness · ALV-BC",
+      "end_subtitle": "For our children, our grandchildren,\nand all the generations yet unborn."
+    }
+  ]
+}

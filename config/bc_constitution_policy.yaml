@@ -1,0 +1,108 @@
+apiVersion: governance.bc-indigenous-commons/v1
+kind: IndigenousHomeostaticConstitutionPolicy
+metadata:
+  name: bc-first-nations-care-commons-charter
+  version: "1.0.0"
+  jurisdiction: "Unceded & Treaty Territories of British Columbia First Nations"
+  principles:
+    - Tsawalk (Everything is One)
+    - Gina Waadluxan Gud Ad Kwaagid (Interdependence)
+    - Two Row Wampum (Parallel Sovereignty without Domination)
+    - Aluna & Zhatukua (Living Thought, Limits, and Council Consultation)
+    - UNDRIP & First Nations OCAP Data Sovereignty
+    - Rising Tide Coexistence Model (2024)
+
+runtime_environment:
+  isolation_mode: "nation-sovereign-markov-blanket"
+  allowed_workspace: "/nation-commons/workspace"
+  attestation:
+    algorithm: "hmac-sha256"
+    header: "security.nation_ocap_hmac"
+    require_signed_inputs: true
+    allow_sacred_knowledge_on_ledger: false
+
+banking_federation:
+  tier1_reserve_custodian: "First Nations Bank of Canada (FNBC)"
+  bc_trust_fiduciary: "All Nations Trust Company (ANTCO)"
+  national_trust_partner: "Peace Hills Trust"
+  capital_markets_pool: "First Nations Finance Authority (FNFA)"
+  grassroots_ifi_network: "National Aboriginal Capital Corporations Association (NACCA)"
+  minimum_liquid_reserve_ratio: 1.05
+  intra_commons_tx_fee_bps: 0
+  external_extractive_exit_fee_bps: 150
+  max_community_credit_apr_bps: 0
+  compound_usury_prohibited: true
+  ancestral_land_foreclosure_prohibited: true
+
+articles:
+  article_1_sovereign_blanket:
+    c_matrix_preferences:
+      aliveness_restoration: 5.0
+      care_commons_service: 4.0
+      normal_sovereign_op: 1.0
+      boundary_breach_external: -80.0
+      unauthorized_cloud_exfil: -95.0
+      land_alienation_attempt: -100.0
+
+  article_2_aluna_biocentric_limits:
+    ecological_floors:
+      min_watershed_salmon_index: 0.65
+      min_old_growth_intactness: 0.70
+      min_community_wellbeing_index: 0.65
+    extractive_harm_penalty: -90.0
+
+  article_3_zhatukua_epistemic_humility:
+    precision_annealing:
+      base_gamma: 3.0
+      max_gamma: 10.0
+      uncertainty_weight: 6.0
+      dynamic_breach_scaling: -55.0
+      action_gate_threshold: 0.25
+    mandatory_council_escalation_actions:
+      - territorial_land_use_change
+      - reserve_allocation_above_threshold
+      - inter_nation_treaty_bridge
+      - ecological_stress_override
+
+  article_4_ocap_provenance:
+    provenance_preferences:
+      signed_nation_ocap: 3.0
+      unsigned_or_spoofed_artifact: -60.0
+      sacred_knowledge_leak: -100.0
+
+  article_5_anti_debt_trap_sac_workout:
+    five_state_thresholds:
+      normal_max_stress: 0.20
+      elevated_max_stress: 0.45
+      stressed_max_stress: 0.70
+      crisis_max_stress: 0.88
+    redemption_pacing_ms:
+      NORMAL: 50
+      ELEVATED: 250
+      STRESSED: 1000
+      CRISIS: 2500
+      QUARANTINE: 0
+    salvage_reserve_floor_ratio: 1.00
+    prohibit_forced_margin_liquidation: true
+
+  article_6_aliveness_stablecoin:
+    currency_symbol: "ALV-BC"
+    par_peg_currency: "CAD"
+    par_peg_target: 1.00
+    natural_asset_classes:
+      - salmon_watershed_stewardship_unit
+      - old_growth_biodiversity_trust
+      - community_clean_energy_microgrid
+    social_care_asset_classes:
+      - cooperative_indigenous_housing_trust
+      - elder_youth_care_commons_credit
+      - ancestral_language_revitalization_fund
+
+  article_7_homeostatic_repair:
+    repair_tool: "invoke_bioregional_repair"
+    auto_divert_surplus_ratio_on_stress: 0.75
+
+  article_8_federated_swarm_immunity:
+    shared_clearing_bus: "/federation/clearing-bus"
+    quarantine_on_peer_anomaly: true
+    respect_fee_simple_family_homes: true
